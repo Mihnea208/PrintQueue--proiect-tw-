@@ -20,6 +20,9 @@ export default function PiesaCard({ piesa, onToggle, onDelete }) {
             {piesa.titlu}
           </Link>
           <span className={badgeClass}>{piesa.material}</span>
+          {piesa.proiect_nume && (
+  <span className={styles.proiect}>{piesa.proiect_nume}</span>
+)}
         </div>
       </div>
 

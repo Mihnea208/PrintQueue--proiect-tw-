@@ -2,9 +2,6 @@
   "resource": "piese",
   "title": "titlu",
   "done": "printat",
-  "sample": {
-    "material": "PLA",
-    "durata": 3,
-    "gramaj": 100
-  }
+  "sample": { "material": "PLA", "durata": 2, "gramaj": 50, "proiect_id": 1 },
+  "categories": "proiecte"
 }

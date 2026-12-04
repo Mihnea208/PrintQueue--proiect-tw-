@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import pieseRouter from "./routes/piese.js";
+import proiecteRouter from "./routes/proiecte.js";
 
 const app = express();
 
@@ -12,12 +13,16 @@ app.get("/health", (req, res) => {
 });
 
 app.use("/piese", pieseRouter);
+app.use("/proiecte", proiecteRouter);
 
 app.use((req, res) => {
   res.status(404).json({ error: "Ruta nu există" });
 });
 
 app.use((err, req, res, next) => {
+  if (err.code === "ER_NO_REFERENCED_ROW_2") {
+    return res.status(400).json({ error: "Proiectul nu există" });
+  }
   console.error(err);
   const status = err.status || 500;
   res.status(status).json({ error: status === 500 ? "Eroare internă" : err.message });

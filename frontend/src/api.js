@@ -17,3 +17,6 @@ export function createPiesa(piesa) {
 export function updatePiesa(id, changes) {
   return request(`/piese/${id}`, { method: "PATCH", body: JSON.stringify(changes), }); }  export function deletePiesa(id) { return request(`/piese/${id}`, { method: "DELETE" });
 }
+export function fetchProiecte() {
+  return request("/proiecte");
+}

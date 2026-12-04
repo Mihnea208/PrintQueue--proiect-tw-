@@ -52,6 +52,15 @@ export function valideazaPiesa(body, { partial = false } = {}) {
     date.printat = false;
   }
 
+if (!partial || body.proiect_id !== undefined) {
+    const p = body.proiect_id ?? null;
+    if (p !== null && (!Number.isInteger(p) || p <= 0)) {
+      erori.push("proiect_id trebuie să fie un id valid sau null");
+    } else {
+      date.proiect_id = p;
+    }
+  }
+
   return { erori, date };
 }
 
