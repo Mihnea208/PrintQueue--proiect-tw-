@@ -43,11 +43,14 @@ CREATE TABLE piese (
 -- Date inițiale
 INSERT INTO proiecte (nume) VALUES ('Robotics'), ('Thesis'), ('Research');
 
-INSERT INTO users (id, nume, email, parola_hash)
-VALUES (1, 'Utilizator Demo', 'demo@printqueue.local', 'not-set-until-s11');
+-- Utilizatori demo, parola pentru amândoi: parola123 (hash bcrypt, cost 10)
+INSERT INTO users (id, nume, email, parola_hash) VALUES
+  (1, 'Ana Demo', 'ana@printqueue.local', '$2b$10$HFA5AEE1YiIQ3gqqta6b9.yxY9arLAxWj9EVfMuje3PeDMuipcoEC'),
+  (2, 'Bogdan Demo', 'bogdan@printqueue.local', '$2b$10$HFA5AEE1YiIQ3gqqta6b9.yxY9arLAxWj9EVfMuje3PeDMuipcoEC');
 
 INSERT INTO piese (user_id, proiect_id, titlu, printat, material, durata, gramaj) VALUES
   (1, 1, 'Carcasă senzor proximitate v2', TRUE, 'PLA', 4.5, 120),
   (1, 2, 'Angrenaj reductor planetar', FALSE, 'NYLON', 12.0, 300),
   (1, 3, 'Suport motor pas cu pas', FALSE, 'PETG', 2.0, 45),
-  (1, NULL, 'Suport cabluri fără proiect', FALSE, 'ABS', 1.5, 30);
+  (2, 1, 'Braț robotic articulat', FALSE, 'ABS', 8.5, 210),
+  (2, NULL, 'Suport cabluri fără proiect', FALSE, 'TPU', 1.5, 30);

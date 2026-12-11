@@ -83,7 +83,10 @@ cd frontend && npm install && npm run dev   # terminal 2, port 5173
 - [x] Stage 7: form and validation
 - [x] Stage 8: routing and detail page
 - [x] Stage 9: own backend with Express
-- [ ] Stage 10: MariaDB and full CRUD
+- [x] Stage 10: MariaDB and full CRUD
+- [x] Stage 11: authentication with JWT
+- [ ] Stage 12: Docker Compose
+
 
 ## Stage 9 checklist
 | ID | Requirement | Where (permalink) | How to check |
@@ -95,3 +98,17 @@ cd frontend && npm install && npm run dev   # terminal 2, port 5173
 | S9-R5 | no CORS errors in the browser console | `backend/src/app.js` (cors) | open console |
 | S9-R6 | README Stage 9 section + AI log | `README.md`, `ai-log/etapa-09.md` | read |
 | S9-R7 | commit "Stage 9" pushed | `8ceacc5e69b9bc2e7162c25cd086fb4dc03c14e9` | commit history |
+
+## Stage 10: MariaDB and full CRUD
+MariaDB runs in Docker. Data lives in three tables (`users`, `proiecte`, `piese`), with foreign keys, parameterized queries and a `LEFT JOIN` that brings the project name with every part. Editing and deleting are available on the detail page.
+
+```bash```
+cp .env.example .env
+cp backend/.env.example backend/.env
+docker compose up -d 
+
+## Stage 11: authentication
+Register and login with hashed passwords (bcrypt) and JWT. Every part belongs to a user, and the user id always comes from the token (`req.user.id`), never from the request body. Demo accounts: `ana@printqueue.local` and `bogdan@printqueue.local`, password `parola123`.
+
+
+
